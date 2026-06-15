@@ -73,6 +73,27 @@ A null result at `maxcoeff=1e6` rules out integer relations with coefficient hei
 
 ---
 
+## Lean formalization
+
+The CMF algebraic framework and the Theorem 3.4 enumeration are formalized in
+Lean 4 (Mathlib). Reference copies live in `lean/`:
+
+| File | Certifies |
+|---|---|
+| `CMF.lean` | The base CMF structure on ℤ²: a pair of 2×2 matrix fields with the plaquette flatness/conservation condition (Paper 3 §1 and footnote 1). |
+| `CircleEnumeration.lean` | Machine-certified enumeration for Theorem 3.4: the integer points on the two Niven circles `(2a+1)² + (2b∓1)² = 2`, and the identification of `−1±i` as the only Gaussian primes of norm ≥ 2 among them. |
+
+The `CircleEnumeration` theorems reduce by `decide` over the forced finite box
+and depend on no axioms beyond `propext`, `Classical.choice`, `Quot.sound` — no
+`sorryAx`, no `native_decide`.
+
+Both files `import Mathlib` and are otherwise self-contained. The canonical,
+buildable Lean project (with the full axiom audit) is the companion repository
+**github.com/Loublain/CMF-LEAN**; the copies here are provided for reference
+alongside the papers that cite them.
+
+---
+
 ## Licence
 
 MIT — see `LICENSE`.
